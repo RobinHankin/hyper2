@@ -286,10 +286,10 @@ matches, and ignore score draws:
 
 Equation~\ref{rangers_vs_celtic} shows that Rangers have won 81 times
 at home and 46 times away; Celtic have won 76 times at home and 42
-times away.  One way of representing a likelihood function for
-Rangers-Celtic matches (here, ignoring draws) would be:
+times away; package idiom for representing this likelihood function
+is given in the appendix.
 %
-<<defineoldfirm, cache = TRUE, keep.source=TRUE>>=
+<<defineoldfirm, cache = TRUE,echo = FALSE, keep.source=TRUE>>=
 oldfirm <- function(lambda){
     H <- hyper3(pnames = c("Rangers", "Celtic"))
     H[c(Rangers = lambda            )] %<>%      add(81     )
@@ -302,13 +302,7 @@ oldfirm <- function(lambda){
 }
 @
 %
-Above we see package idiom for creating a log-likelihood R function.
-Note the straightforward translation between observations (81, 42,
-etc.) and the corresponding package commands.  We first create an
-empty {\tt hyper3} object with an appropriate names attribute.  The
-next three lines, using {\tt magrittr} assignment pipes, give the
-results for Rangers at home, and the next three lines give the result
-for Celtic at home.  It is then easy to evaluate this log-likelihood
+It is then easy to evaluate this log-likelihood
 function for $\lambda$ corresponding to
 equation~\ref{rangers_vs_celtic}.  We may make inferences about the
 true value of $\lambda$ using profile support
@@ -342,15 +336,15 @@ abline(h = c(0, -2), col = 'gray')
 \end{center}
 \end{figure}
 
-<<optimoldfirm, cache=FALSE>>=
+<<optimoldfirm, echo=FALSE, cache=FALSE>>=
 lambda_max <-  optimize(f, c(1.5, 2.0), maximum = TRUE)$maximum
 print(lambda_max)
 @
-
-Then using this value we may estimate the Bradley-Terry strengths of
+%
+Then, using this value of about 1.785, we may estimate the Bradley-Terry strengths of
 Rangers and Celtic:
 %
-<<mleoldfirm, cache=FALSE>>=
+<<mleoldfirm, echo=FALSE, cache=FALSE>>=
 print(maxp(oldfirm(lambda_max)))
 @
 %
@@ -1242,4 +1236,43 @@ This is a single author document.
 No acknowledgements
 
 \bibliography{hyper2}
+
+\appendix
+
+\section*{Appendix:  R commands}
+
+
+Likelihood function~\ref{rangers_vs_celtic} for Rangers-Celtic matches
+(here, ignoring draws) may be implemented using the following idiom:
+%
+<<defineoldfirm_appendix, cache = TRUE, echo = TRUE, keep.source=TRUE>>=
+oldfirm <- function(lambda){
+    H <- hyper3(pnames = c("Rangers", "Celtic"))
+    H[c(Rangers = lambda            )] %<>%      add(81     )
+    H[c(                  Celtic = 1)] %<>%      add(     42)
+    H[c(Rangers = lambda, Celtic = 1)] %<>% subtract(81 + 42)
+    H[c(Celtic = lambda             )] %<>%      add(     76)
+    H[c(                 Rangers = 1)] %<>%      add(46     )
+    H[c(Celtic = lambda, Rangers = 1)] %<>% subtract(46 + 76)
+    return(H)
+}
+@
+%
+Note the straightforward translation between observations (81, 42,
+etc.) and the corresponding package commands.  We first create an
+empty {\tt hyper3} object with an appropriate names attribute.  The
+next three lines, using {\tt magrittr} assignment pipes, give the
+results for Rangers at home, and the next three lines give the result
+for Celtic at home.  It is then easy to evaluate this log-likelihood
+function for $\lambda$ corresponding to
+equation~\ref{rangers_vs_celtic}.  We may make inferences about the
+true value of $\lambda$ using profile support
+(Figure~\ref{profilesupportlambda}) from which we see strong evidence
+that $\lambda>1$, and a value for the maximum likelihood estimate for
+$\lambda$.
+
+
+%
+
+
 \end{document}
