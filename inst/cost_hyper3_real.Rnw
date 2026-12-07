@@ -308,9 +308,9 @@ equation~\ref{rangers_vs_celtic}.  We may make inferences about the
 true value of $\lambda$ using profile support
 (Figure~\ref{profilesupportlambda}) from which we see strong evidence
 that $\lambda>1$, and a value for the maximum likelihood estimate for
-$\lambda$.
+$\lambda$ of about $1.785$.
 %
-<<profilelikeoldfirm, cache = TRUE, echo = FALSE>>=
+<<profilelikeoldfirm, cache = TRUE, print = FALSE, echo = FALSE>>=
 f <- function(lambda){maxp(oldfirm(lambda), give = 1)$`Log-likelihood`}
 lam <- seq(from = 0.9, to = 3, len = howmany)
 logLike <- sapply(lam, f)
@@ -336,16 +336,16 @@ abline(h = c(0, -2), col = 'gray')
 \end{center}
 \end{figure}
 
-<<optimoldfirm, echo=FALSE, cache=FALSE>>=
+<<optimoldfirm, echo=FALSE, print=FALSE, cache=FALSE>>=
 lambda_max <-  optimize(f, c(1.5, 2.0), maximum = TRUE)$maximum
-print(lambda_max)
 @
 %
-Then, using this value of about 1.785, we may estimate the Bradley-Terry strengths of
-Rangers and Celtic:
+Then, using this value of 1.785, we may estimate the Bradley-Terry
+strengths of Rangers and Celtic at about $0.4807$ and $0.5193$
+respectively.
 %
-<<mleoldfirm, echo=FALSE, cache=FALSE>>=
-print(maxp(oldfirm(lambda_max)))
+<<mleoldfirm, echo=FALSE, print=FALSE, cache=FALSE>>=
+maxp(oldfirm(lambda_max))
 @
 %
 These numerical results agree with the theoretical values obtained by
@@ -440,24 +440,27 @@ package function {\tt home\_draw\_away3()} converts data in the form of
 Table~\ref{oldfirm} to a {\tt hyper3} likelihood function following
 Table~\ref{windrawloss}; it takes numerical values for the home
 advantage $\lambda$ and proclivity to draw $D$:
-%
-<<eg_RCLF3_lf, cache = FALSE>>=
-home_draw_away3(RCLF3_table, lambda = 1.7, D = 0.3)
-@
-%
-Above we see that brackets are represented as named vectors; example,
-$(2p_L + 1.3p_R)$ appears as {\tt
-  (Livingston=2, Rangers=1.3)}, in this case raised to the power
-$-18$.  Observe that the resulting likelihood function has two
+
+\begin{equation}
+  \left(\frac{\lambda p_R}{\lambda p_R + D(p_R+ p_C) + p_C}\right)^{81}\cdot
+  \left(\frac{D(p_R+p_C) }{\lambda p_R + D(p_R+ p_C) + p_C}\right)^{41}\cdot
+  \left(\frac{        p_C}{\lambda p_R + D(p_R+ p_C) + p_C}\right)^{42}
+  \cdots
+  \left(\frac{\lambda p_R}{\lambda p_R + D(p_R+ p_F) + p_F}\right)^{69}
+  \cdots
+  \left(\frac{p_F}{\lambda p_F + D(p_F+ p_L) + p_L}\right)^{9}
+\end{equation}
+
+Observe that the resulting likelihood function has two
 distinct types of parameters: the plain Bradley-Terry strengths
 $\mathbf{p}=(p_R, p_C,p_L,p_F)$, with unit sum; but also the auxiliary
 parameters $\lambda,D$.  To make inferences about these parameters we
 calculate a profile likelihood function: conditional on $\lambda,D$ we
 maximize the likelihood ${\mathcal L}$ over possible values of
-$\mathbf{p}$.  We may then identify the value of $(\lambda,D)$ at
+$\mathbf{p}$.  We may then identify numerically the value of $(\lambda,D)$ at
 which this is maximized.
 %
-<<defineF, echo=FALSE>>=
+<<defineF, print=FALSE, echo=FALSE>>=
 f <- function(v){
     H <- home_draw_away3(RCLF3_table, lambda = v[1], D = v[2])
     maxp(H, give = 1)$`Log-likelihood`
@@ -465,7 +468,7 @@ f <- function(v){
 @
 %
 %
-<<showRcommandsforfindingmaxlambdaD, eval = TRUE, echo=FALSE, cache=TRUE>>=
+<<showRcommandsforfindingmaxlambdaD, eval = TRUE, echo=FALSE, print=FALSE, cache=TRUE>>=
 maxv <- optim(par=c(2, 0.3), fn = f, control = list(fnscale = -1))$par
 max_p <- maxp(home_draw_away3(RCLF3_table, lambda = maxv[1], D = maxv[2]))
 @
@@ -1271,8 +1274,76 @@ true value of $\lambda$ using profile support
 that $\lambda>1$, and a value for the maximum likelihood estimate for
 $\lambda$.
 
+It is then easy to evaluate this log-likelihood
+function for $\lambda$ corresponding to
+equation~\ref{rangers_vs_celtic}.  We may make inferences about the
+true value of $\lambda$ using profile support
+(Figure~\ref{profilesupportlambda}) from which we see strong evidence
+that $\lambda>1$, and a value for the maximum likelihood estimate for
+$\lambda$ of about $1.785$.
+%
+
+<<profilelikeoldfirm_appendix, cache = TRUE, print = FALSE, echo = TRUE>>=
+f <- function(lambda){maxp(oldfirm(lambda), give = 1)$`Log-likelihood`}
+lam <- seq(from = 0.9, to = 3, len = howmany)
+logLike <- sapply(lam, f)
+plot(lam, logLike - max(logLike), type = 'b')
+abline(v = 1, col = 'gray')
+segments(x0 = 1.785, y0 = 0.1, y1 = -1, col = 'red')
+abline(h = c(0, -2), col = 'gray')
+@
+
+<<optimoldfirm_appendix, echo=TRUE, print=TRUE, cache=FALSE>>=
+lambda_max <-  optimize(f, c(1.5, 2.0), maximum = TRUE)$maximum
+print(lambda_max)
+@
+%
+Then, using this value of about 1.785, we may estimate the
+Bradley-Terry strengths of Rangers and Celtic:
+%
+<<mleoldfirm_appendix, echo=TRUE, print=TRUE, cache=FALSE>>=
+print(maxp(oldfirm(lambda_max)))
+@
+%
 
 %
+Bespoke
+package function {\tt home\_draw\_away3()} converts data in the form of
+Table~\ref{oldfirm} to a {\tt hyper3} likelihood function following
+Table~\ref{windrawloss}; it takes numerical values for the home
+advantage $\lambda$ and proclivity to draw $D$:
+%
+<<eg_RCLF3_lf_appendix, cache = FALSE>>=
+home_draw_away3(RCLF3_table, lambda = 1.7, D = 0.3)
+@
+%
+Above we see that brackets are represented as named vectors; example,
+$(2p_L + 1.3p_R)$ appears as {\tt
+  (Livingston=2, Rangers=1.3)}, in this case raised to the power
+$-18$.  Observe that the resulting likelihood function has two
+distinct types of parameters: the plain Bradley-Terry strengths
+$\mathbf{p}=(p_R, p_C,p_L,p_F)$, with unit sum; but also the auxiliary
+parameters $\lambda,D$.  To make inferences about these parameters we
+calculate a profile likelihood function: conditional on $\lambda,D$ we
+maximize the likelihood ${\mathcal L}$ over possible values of
+$\mathbf{p}$.  We may then identify the value of $(\lambda,D)$ at
+which this is maximized.
+%
+<<defineF_appendix, echo=FALSE>>=
+f <- function(v){
+    H <- home_draw_away3(RCLF3_table, lambda = v[1], D = v[2])
+    maxp(H, give = 1)$`Log-likelihood`
+}
+@
+%
+%
+<<showRcommandsforfindingmaxlambdaD_appendix, eval = TRUE, echo=FALSE, cache=TRUE>>=
+maxv <- optim(par=c(2, 0.3), fn = f, control = list(fnscale = -1))$par
+max_p <- maxp(home_draw_away3(RCLF3_table, lambda = maxv[1], D = maxv[2]))
+@
+
+
+
 
 
 \end{document}
