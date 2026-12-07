@@ -873,13 +873,36 @@ walking.
 Specifically, it seems reasonable to assume that if we ask our
 respondent to rank his options, it is highly probable that he will put
 RB and BB consecutively (because they are essentially
-indistinguishable).  Can we quantify the strength of this effect?  To
-do this, we define a bespoke function {\tt RB\_BB\_LF()} which
-returns a {\tt hyper3} log-likelihood function corresponding to
-repeated observations of our commuter's reported ranks for the five
-options.
+indistinguishable).  Can we quantify the strength of this effect?
+Table~\ref{redbusbluebusprefs} gives a synthetic set of observations.
+
+\begin{table}[t!]
+\centering
+\begin{tabular}{
+number &    observation
+3& RB\succ  BB\succ  C \succ  T\succ  W\\
+2& BB\succ  RB\succ  T \succ  C\succ  W\\
+5& T \succ  BB\succ  RB\succ  C\succ  W\\
+4& W \succ  BB\succ  RB\succ  T\succ  C\\
+3& C \succ  RB\succ  BB\succ  W\succ  T\\
+3& BB\succ  C \succ  RB\succ  T\succ  W
+\end{tabular}
+\caption{Tabulated observations\label{redbusbluebusprefs} of
+  preference ranks of red bus (RB), blue bus (BB), car (C), train (T)
+  and walking (W); first row shows that he reported $RB\succ BB\succ C
+  \succ T\succ W$ a total of three times}
+\end{table}
 %
-<<defineredbuslf, keep.source=TRUE>>=
+We see from table~\ref{redbusbluebusprefs} that he reported $RB\succ
+BB\succ C\succ T\succ W$ three times [first row], and so on; perhaps
+his ranking depends on the weather or how tired he is on any given
+day.  We may place the options into equivalence classes ${C}, {T},
+{W}, {RB,BB}$.  the singleton classes are unsupported as they are of
+size one; ${RB,BB}$ shows that the red bus and blue bussupport one
+another.  Observe that in almost every case he ranks RB and BB
+consecutively.  
+%
+<<defineredbuslf, echo=FALSE, print=FALSE, keep.source=TRUE>>=
 `RB_BB_LF` <- function(lambda){
     ec <- c(C = 1, T = 2, RB = 3, BB = 3, W = 4) 
     h <- c(1, 1, lambda, 1)           
@@ -893,17 +916,6 @@ options.
     )
 }
 @
-%
-Above, we see from the function body that he reported $RB\succ BB\succ
-C\succ T\succ W$ three times [first row], and so on; perhaps his
-ranking depends on the weather or how tired he is on any given day.
-Vector {\tt ec} places the options into equivalence classes;
-equivalence class 3 comprises the two buses and the other classes are
-unsupported as they are of size one.  Vector {\tt h} encodes the
-strength of the nonindependence.  Observe that in almost every case he
-ranks RB and BB consecutively.  Function {\tt RB\_BB\_LF()} takes
-argument {\tt lambda} that quantifies the perceived similarity
-between RB and BB in the same way as function {\tt oldfirm()} above.
 %
 <<definefunctiono>>=
 o <- function(lambda){maxp(RB_BB_LF(lambda), give = 1)$`Log-likelihood`} 
@@ -1343,7 +1355,41 @@ max_p <- maxp(home_draw_away3(RCLF3_table, lambda = maxv[1], D = maxv[2]))
 @
 
 
+%
 
+
+Specifically, it seems reasonable to assume that if we ask our
+respondent to rank his options, it is highly probable that he will put
+RB and BB consecutively (because they are essentially
+indistinguishable).  Can we quantify the strength of this effect?  To
+do this, we define a bespoke function {\tt RB\_BB\_LF()} which
+returns a {\tt hyper3} log-likelihood function corresponding to
+repeated observations of our commuter's reported ranks for the five
+options.
+%
+
+
+<<defineredbuslf_appendix, keep.source=TRUE>>=
+`RB_BB_LF` <- function(lambda){
+    ec <- c(C = 1, T = 2, RB = 3, BB = 3, W = 4) 
+    h <- c(1, 1, lambda, 1)           
+    (
+        cheering3(v=c("RB", "BB", "C" , "T", "W"), e = ec, h = h) * 3 + 
+        cheering3(v=c("BB", "RB", "T" , "C", "W"), e = ec, h = h) * 2 + 
+        cheering3(v=c("T" , "BB", "RB", "C", "W"), e = ec, h = h) * 5 + 
+        cheering3(v=c("W" , "BB", "RB", "T", "C"), e = ec, h = h) * 4 + 
+        cheering3(v=c("C" , "RB", "BB", "W", "T"), e = ec, h = h) * 3 + 
+        cheering3(v=c("BB", "C" , "RB", "T", "W"), e = ec, h = h) * 3
+    )
+}
+@
+%
+Above, we see from the function body that he reported $RB\succ BB\succ
+C\succ T\succ W$ three times [first row], and so on; perhaps his
+ranking depends on the weather or how tired he is on any given day.
+Vector {\tt ec} places the options into equivalence classes;
+equivalence class 3 comprises the two buses and the other classes are
+unsupported as they are of size one.  Vector {\tt h} encodes the
 
 
 \end{document}
