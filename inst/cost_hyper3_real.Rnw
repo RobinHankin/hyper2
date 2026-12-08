@@ -519,7 +519,7 @@ support is about \Sexpr{round(f(maxv)-jj$objective,2)}, far
 exceeding the two units of support per degree of freedom
 criterion~\citep{edwards1992}.  Alternatively, we can observe that this
 lies in the tail region of its asymptotic null $\chi^2_2$ distribution
-with a $p$~value of about \Sexpr{signif(pchisq(f(maxv)-jj$objective,lower.tail=FALSE,df=2),digits=2)}.
+with a $p$~value of about $0.00074$.
 
 Equation~\ref{mostgeneral} is very general and may be applied to a
 range of situations in which standard Bradley-Terry strengths are
@@ -875,22 +875,26 @@ respondent to rank his options, it is highly probable that he will put
 RB and BB consecutively (because they are essentially
 indistinguishable).  Can we quantify the strength of this effect?
 Table~\ref{redbusbluebusprefs} gives a synthetic set of observations.
-
 \begin{table}[t!]
 \centering
-\begin{tabular}{
-number &    observation
-3& RB\succ  BB\succ  C \succ  T\succ  W\\
-2& BB\succ  RB\succ  T \succ  C\succ  W\\
-5& T \succ  BB\succ  RB\succ  C\succ  W\\
-4& W \succ  BB\succ  RB\succ  T\succ  C\\
-3& C \succ  RB\succ  BB\succ  W\succ  T\\
-3& BB\succ  C \succ  RB\succ  T\succ  W
+\label{redbusbluebusprefs}
+\begin{tabular}{c@{\hspace{2em}}c@{$\;\succ\;$}c@{$\;\succ\;$}c@{$\;\succ\;$}c@{$\;\succ\;$}c}
+\toprule
+Count & \multicolumn{5}{c}{Preference Ranking} \\
+\midrule
+3 & $\mathrm{RB}$ & $\mathrm{BB}$ & $\mathrm{C}$  & $\mathrm{T}$  & $\mathrm{W}$ \\
+2 & $\mathrm{BB}$ & $\mathrm{RB}$ & $\mathrm{T}$  & $\mathrm{C}$  & $\mathrm{W}$ \\
+5 & $\mathrm{T}$  & $\mathrm{BB}$ & $\mathrm{RB}$ & $\mathrm{C}$  & $\mathrm{W}$ \\
+4 & $\mathrm{W}$  & $\mathrm{BB}$ & $\mathrm{RB}$ & $\mathrm{T}$  & $\mathrm{C}$ \\
+3 & $\mathrm{C}$  & $\mathrm{RB}$ & $\mathrm{BB}$ & $\mathrm{W}$  & $\mathrm{T}$ \\
+3 & $\mathrm{BB}$ & $\mathrm{C}$  & $\mathrm{RB}$ & $\mathrm{T}$  & $\mathrm{W}$ \\
+\bottomrule
 \end{tabular}
-\caption{Tabulated observations\label{redbusbluebusprefs} of
-  preference ranks of red bus (RB), blue bus (BB), car (C), train (T)
-  and walking (W); first row shows that he reported $RB\succ BB\succ C
-  \succ T\succ W$ a total of three times}
+\caption{Tabulated observations of preference ranks for red bus
+  ($\mathrm{RB}$), blue bus ($\mathrm{BB}$), car ($\mathrm{C}$), train
+  ($\mathrm{T}$), and walking ($\mathrm{W}$). For example, the first
+  row indicates that $\mathrm{RB}\succ \mathrm{BB}\succ \mathrm{C}
+  \succ \mathrm{T}\succ \mathrm{W}$ was reported three times}
 \end{table}
 %
 We see from table~\ref{redbusbluebusprefs} that he reported $RB\succ
@@ -898,51 +902,23 @@ BB\succ C\succ T\succ W$ three times [first row], and so on; perhaps
 his ranking depends on the weather or how tired he is on any given
 day.  We may place the options into equivalence classes ${C}, {T},
 {W}, {RB,BB}$.  the singleton classes are unsupported as they are of
-size one; ${RB,BB}$ shows that the red bus and blue bussupport one
+size one; ${RB,BB}$ shows that the red bus and blue bus support one
 another.  Observe that in almost every case he ranks RB and BB
-consecutively.  
-%
-<<defineredbuslf, echo=FALSE, print=FALSE, keep.source=TRUE>>=
-`RB_BB_LF` <- function(lambda){
-    ec <- c(C = 1, T = 2, RB = 3, BB = 3, W = 4) 
-    h <- c(1, 1, lambda, 1)           
-    (
-        cheering3(v=c("RB", "BB", "C" , "T", "W"), e = ec, h = h) * 3 + 
-        cheering3(v=c("BB", "RB", "T" , "C", "W"), e = ec, h = h) * 2 + 
-        cheering3(v=c("T" , "BB", "RB", "C", "W"), e = ec, h = h) * 5 + 
-        cheering3(v=c("W" , "BB", "RB", "T", "C"), e = ec, h = h) * 4 + 
-        cheering3(v=c("C" , "RB", "BB", "W", "T"), e = ec, h = h) * 3 + 
-        cheering3(v=c("BB", "C" , "RB", "T", "W"), e = ec, h = h) * 3
-    )
-}
-@
-%
-<<definefunctiono>>=
-o <- function(lambda){maxp(RB_BB_LF(lambda), give = 1)$`Log-likelihood`} 
-@ 
-%
-Above, we define function {\tt o} which returns the support for a
-given value of $\lambda$ at the evaluate [over permissible Bradley
-  Terry strengths for the options].  We can treat {\tt o} as a
-support function for $\lambda$, and then maximize it:
-%
-<<label = maxlikesim, cache = FALSE>>=
-print(osup <- optimize(o, c(5, 20), maximum = TRUE))
-@ 
-%
-So a likelihood ratio test of the null that $\lambda=1$ would be:
-%
-<<label = LRT_RB, cache = FALSE>>=
-print(suppdiff <- osup$objective - o(lambda = 1))
-@
-%
-We can thus improve the hypothesis that $\lambda=1$, corresponding to
-an unaltered Plackett-Luce system, by over 5.6 units of support by
-dint of choosing instead $\lambda = 10.49$.  This easily satisfies
+consecutively.  It is easy to define a bespoke likelihood function
+that implements the equivalent of Figure~\label{tikzabcde} which
+returns the support for a given value of $\lambda$ at the evaluate
+[over permissible Bradley Terry strengths] for the options; the
+maximum likelihood estimate is $\hat{\lambda} = 10.49$.  A likelihood
+ratio test of the null that $\lambda=1$ gives 5.69; We can thus
+improve the hypothesis that $\lambda=1$, corresponding to an unaltered
+Plackett-Luce system, by over 5.6 units of support by dint of choosing
+instead $\lambda = 10.49$.  This easily satisfies
 \citeauthor{edwards1992}'s two-units-of-support criterion;
 alternatively, we could observe that this observation lies in the tail
 region of its asymptotic $\chi^2_1$ distribution (Wilks's theorem),
-with a $p$~value of \Sexpr{signif(pchisq(suppdiff*2,df=1,lower.tail=FALSE),3)}.
+with a $p$~value of about 5.69
+
+
 %
 %It is straightforward to find a profile
 %support function for $\lambda$, Figure~\ref{profilesupportlambdaRBBB}.
@@ -1390,6 +1366,44 @@ ranking depends on the weather or how tired he is on any given day.
 Vector {\tt ec} places the options into equivalence classes;
 equivalence class 3 comprises the two buses and the other classes are
 unsupported as they are of size one.  Vector {\tt h} encodes the
+
+<<defineredbuslf, echo=FALSE, print=FALSE, keep.source=TRUE>>=
+`RB_BB_LF` <- function(lambda){
+    ec <- c(C = 1, T = 2, RB = 3, BB = 3, W = 4) 
+    h <- c(1, 1, lambda, 1)           
+    (
+        cheering3(v=c("RB", "BB", "C" , "T", "W"), e = ec, h = h) * 3 + 
+        cheering3(v=c("BB", "RB", "T" , "C", "W"), e = ec, h = h) * 2 + 
+        cheering3(v=c("T" , "BB", "RB", "C", "W"), e = ec, h = h) * 5 + 
+        cheering3(v=c("W" , "BB", "RB", "T", "C"), e = ec, h = h) * 4 + 
+        cheering3(v=c("C" , "RB", "BB", "W", "T"), e = ec, h = h) * 3 + 
+        cheering3(v=c("BB", "C" , "RB", "T", "W"), e = ec, h = h) * 3
+    )
+}
+@
+%
+<<definefunctiono_appendix>>=
+o <- function(lambda){maxp(RB_BB_LF(lambda), give = 1)$`Log-likelihood`} 
+@ 
+%
+Above, we define function {\tt o} which returns the support for a
+given value of $\lambda$ at the evaluate [over permissible Bradley
+  Terry strengths for the options].  We can treat {\tt o} as a
+support function for $\lambda$, and then maximize it:
+%
+<<label = maxlikesim_appendix, cache = FALSE>>=
+print(osup <- optimize(o, c(5, 20), maximum = TRUE))
+@ 
+%
+So a likelihood ratio test of the null that $\lambda=1$ would be:
+%
+<<label = LRT_RB_appendix, cache = FALSE>>=
+print(suppdiff <- osup$objective - o(lambda = 1))
+@
+%
+
+
+\Sexpr{signif(pchisq(suppdiff*2,df=1,lower.tail=FALSE),3)}.
 
 
 \end{document}
