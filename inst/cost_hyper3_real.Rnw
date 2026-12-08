@@ -909,7 +909,7 @@ that implements the equivalent of Figure~\label{tikzabcde} which
 returns the support for a given value of $\lambda$ at the evaluate
 [over permissible Bradley Terry strengths] for the options; the
 maximum likelihood estimate is $\hat{\lambda} = 10.49$.  A likelihood
-ratio test of the null that $\lambda=1$ gives 5.69; We can thus
+ratio test of the null that $\lambda=1$ gives 5.69: we can thus
 improve the hypothesis that $\lambda=1$, corresponding to an unaltered
 Plackett-Luce system, by over 5.6 units of support by dint of choosing
 instead $\lambda = 10.49$.  This easily satisfies
@@ -959,26 +959,57 @@ would be modelled by having $\lambda<1$.  Implementation in
 {\tt hyper3} formalism is straightforward.  The dataset used is
 {\tt sushi\_table}, part of the {\tt hyper2} package:
 %
-<<showsushitable>>=
-<<echo = FALSE>>=
-rownames(sushi_table) <- rep("", 50)
-<<echo = TRUE>>=
-noquote(head(sushi_table))
-@
+\begin{table}[t!]
+\centering
+\label{tab:sushi_prefs_compact}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r@{\hspace{1.2em}}c@{$\;\succ\;$}c@{$\;\succ\;$}c@{$\;\succ\;$}c@{$\;\succ\;$}c@{$\;\succ\;$}c}
+\toprule
+ID & \multicolumn{6}{c}{Preference Ranking (1st--3rd and 9th--10th)} \\
+\midrule
+1  & tamago & anago  & ika    & $\cdots$ & kappa  & tekka  \\
+2  & tamago & maguro & uni    & $\cdots$ & kappa  & tekka  \\
+3  & ika    & kappa  & tamago & $\cdots$ & ebi    & uni    \\
+4  & tamago & ika    & anago  & $\cdots$ & maguro & kappa  \\
+5  & tekka  & kappa  & sake   & $\cdots$ & ika    & uni    \\
+6  & toro   & maguro & anago  & $\cdots$ & sake   & tekka  \\
+\addlinespace[2pt]
+\multicolumn{1}{c}{$\vdots$} & \multicolumn{6}{c}{$\vdots$} \\
+\addlinespace[2pt]
+45 & anago  & toro   & tamago & $\cdots$ & maguro & tekka  \\
+46 & ebi    & toro   & uni    & $\cdots$ & tamago & maguro \\
+47 & tamago & maguro & ebi    & $\cdots$ & uni    & ika    \\
+48 & ika    & ebi    & anago  & $\cdots$ & tekka  & uni    \\
+49 & tamago & anago  & kappa  & $\cdots$ & toro   & tekka  \\
+50 & ika    & sake   & uni    & $\cdots$ & tekka  & tamago \\
+\bottomrule
+\end{tabular}
+\caption{First and last six preference rankings from the sushi dataset
+  ($n = 50$ respondents,\label{sushi_table} 10 sushi types).}
+\end{table}
 %
 Thus, from the top line, we see that the first judge placed tamago
 first, followed by anago and ika.  The equivalence classes are given
 by
 %
-<<show_sushi_eq_classes>>=
-sushi_eq_classes
-@
+\begin{equation}
+\left\lbrace
+\mathrm{ebi},
+\mathrm{anago},
+\mathrm{ika},
+\mathrm{uni},
+\mathrm{sake},
+\mathrm{tamago},
+\mathrm{kappa}
+\right\rbrace\qquad\mathrm{and}\qquad\left\lbrace
+\mathrm{maguro},
+\mathrm{toro},
+\mathrm{tekka}
+\right\rbrace
+\end{equation}
 %
-so class 2 is the tuna group and class 1 everything else.  We can now
-define a bespoke likelihood function for these observations, using
-$\lambda$ as the argument:
-%
-<<defcalculate_sushi_H>>=
+<<defcalculate_sushi_H, echo=FALSE>>=
 make_sushi_H <- function(lambda){
     H <- hyper3()
     for(i in seq_len(nrow(sushi_table))){
@@ -994,6 +1025,7 @@ f <- function(lambda){
    maxp(H, give = 1)$`Log-likelihood`
 }
 n <- howmany
+n <- 3
 s <- exp(seq(from = log(0.9), to = log(10), len = n))
 L <- sapply(s, f)
 @ 
@@ -1019,18 +1051,17 @@ sushi_lower <- uniroot(g, interval = exp(c(0, 1)), tol = 0.01)$root
 sushi_upper <- uniroot(g, interval = exp(c(1, 2)), tol = 0.01)$root
 @ 
 %
-(above, we note that the return value {\tt H} is the sum of successive
-log-likelihood functions of each row of the table, assumed to be
-independent).  Then, as before, we may define a profile likelihood
-function of $\lambda$, Figure~\ref{profilesupportsushi}.  We
-reject~$H_0\colon\lambda=1$ in favour of
-$H_A\colon\lambda=\Sexpr{round(sushimaxlambda,2)}$ with about
-$\Sexpr{round(sushisupport,2)}$ units of support.  Alternatively, we
-may observe that this lies in the tail region of its asymptotic
-$\chi^2_1$ distribution with a $p$~value of about
-$\Sexpr{round(pchisq(2*sushisupport,df=1,lower.tail=FALSE),4)}$.  We can
-therefore be reasonably sure that tuna sushi are somehow analogous to
-red and blue buses, in the sense that all three tuna items tend to
+%
+so class 2 is the tuna group and class 1 everything else.  Then, as
+before, we may define a profile likelihood function of $\lambda$,
+Figure~\ref{profilesupportsushi}.  We reject~$H_0\colon\lambda=1$ in
+favour of $H_A\colon\lambda=\Sexpr{round(sushimaxlambda,2)}$ with
+about $\Sexpr{round(sushisupport,2)}$ units of support.
+Alternatively, we may observe that this lies in the tail region of its
+asymptotic $\chi^2_1$ distribution with a $p$~value of about
+$\Sexpr{round(pchisq(2*sushisupport,df=1,lower.tail=FALSE),4)}$.  We
+can therefore be reasonably sure that tuna sushi are somehow analogous
+to red and blue buses, in the sense that all three tuna items tend to
 occupy closely separated places in judges' preference ranks.
 
 \begin{figure}[htbp]
@@ -1405,5 +1436,82 @@ print(suppdiff <- osup$objective - o(lambda = 1))
 
 \Sexpr{signif(pchisq(suppdiff*2,df=1,lower.tail=FALSE),3)}.
 
+
+\section{Sushi}
+
+<<showsushitable_appendix>>=
+<<echo = FALSE>>=
+rownames(sushi_table) <- rep("", 50)
+<<echo = TRUE>>=
+noquote(head(sushi_table))
+@
+%
+Thus, from the top line, we see that the first judge placed tamago
+first, followed by anago and ika.  The equivalence classes are given
+by
+%
+<<show_sushi_eq_classes_appendix>>=
+sushi_eq_classes
+@
+%
+so class 2 is the tuna group and class 1 everything else.  We can now
+define a bespoke likelihood function for these observations, using
+$\lambda$ as the argument:
+%
+<<defcalculate_sushi_H_appendix>>=
+make_sushi_H <- function(lambda){
+    H <- hyper3()
+    for(i in seq_len(nrow(sushi_table))){
+        H <- H + cheering3(sushi_table[i,], e = sushi_eq_classes, h = c(1, lambda))
+    }
+    return(H)
+}
+@
+%
+<<calclikesushi_appendix, echo = FALSE, cache = TRUE>>=
+f <- function(lambda){
+   H <- make_sushi_H(lambda)
+   maxp(H, give = 1)$`Log-likelihood`
+}
+n <- howmany
+n <- 3
+s <- exp(seq(from = log(0.9), to = log(10), len = n))
+L <- sapply(s, f)
+@ 
+%
+% chunk 'findstuffsushi' takes about 10-20 minutes to run
+%
+<<findstuffsushi_appendix, echo = FALSE, cache = TRUE>>=
+osushi <- optimize(f, c(1, 4), maximum = TRUE)
+@ 
+%
+% chunk tinysushi' takes about 5 minutes to run
+%
+<<tinysushi_appendix, echo = FALSE, cache = TRUE>>=
+sushimaxlambda <- osushi$maximum
+sushisupport <- osushi$objective - f(1)
+@
+%
+% chunk 'findotherstuffsushi' takes about 10 minutes to run
+%
+<<findothersushistuff_appendix, echo = FALSE, cache = TRUE>>=
+g <- function(lambda){f(lambda) - osushi$objective + 2}
+sushi_lower <- uniroot(g, interval = exp(c(0, 1)), tol = 0.01)$root
+sushi_upper <- uniroot(g, interval = exp(c(1, 2)), tol = 0.01)$root
+@ 
+%
+(above, we note that the return value {\tt H} is the sum of successive
+log-likelihood functions of each row of the table, assumed to be
+independent).  Then, as before, we may define a profile likelihood
+function of $\lambda$, Figure~\ref{profilesupportsushi}.  We
+reject~$H_0\colon\lambda=1$ in favour of
+$H_A\colon\lambda=\Sexpr{round(sushimaxlambda,2)}$ with about
+$\Sexpr{round(sushisupport,2)}$ units of support.  Alternatively, we
+may observe that this lies in the tail region of its asymptotic
+$\chi^2_1$ distribution with a $p$~value of about
+$\Sexpr{round(pchisq(2*sushisupport,df=1,lower.tail=FALSE),4)}$.  We can
+therefore be reasonably sure that tuna sushi are somehow analogous to
+red and blue buses, in the sense that all three tuna items tend to
+occupy closely separated places in judges' preference ranks.
 
 \end{document}
