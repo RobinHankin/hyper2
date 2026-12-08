@@ -441,7 +441,7 @@ Table~\ref{oldfirm} to a {\tt hyper3} likelihood function following
 Table~\ref{windrawloss}; it takes numerical values for the home
 advantage $\lambda$ and proclivity to draw $D$:
 
-\begin{equation}
+\begin{equation}\label{rangers_celtic_draw}
   \left(\frac{\lambda p_R}{\lambda p_R + D(p_R+ p_C) + p_C}\right)^{81}\cdot
   \left(\frac{D(p_R+p_C) }{\lambda p_R + D(p_R+ p_C) + p_C}\right)^{41}\cdot
   \left(\frac{        p_C}{\lambda p_R + D(p_R+ p_C) + p_C}\right)^{42}
@@ -905,7 +905,7 @@ day.  We may place the options into equivalence classes ${C}, {T},
 size one; ${RB,BB}$ shows that the red bus and blue bus support one
 another.  Observe that in almost every case he ranks RB and BB
 consecutively.  It is easy to define a bespoke likelihood function
-that implements the equivalent of Figure~\label{tikzabcde} which
+that implements the equivalent of Figure~\ref{tikzabcde} which
 returns the support for a given value of $\lambda$ at the evaluate
 [over permissible Bradley Terry strengths] for the options; the
 maximum likelihood estimate is $\hat{\lambda} = 10.49$.  A likelihood
@@ -1116,12 +1116,41 @@ five {\em Cloud9} players.
 <<display_boston2018_dataset, echo = FALSE>>=
 a <- read.table("cloud9_boston_2018.txt", header = TRUE)[,-1]
 rownames(a) <- NULL
-<<echo = TRUE, eval = FALSE>>=
-head(cloud9_boston_2018)
-<<echo = FALSE, eval = TRUE>>=
-print(head(a,4), row.names=FALSE)
 @
 %
+\begin{table}[t!]
+\centering
+\label{tab:csgo_deathorder}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllc@{\hspace{1.2em}}c@{$\,\succ\,$}c@{$\,\succ\,$}c@{$\,\succ\,$}c@{$\,\succ\,$}c}
+\toprule
+Date & Opponent & Map & Result & \multicolumn{5}{c}{Death Order (1st to 5th)} \\
+\midrule
+28/01/2018 & FaZe     & inferno     & W & Skadoodle & RUSH      & tarik     & autimatic & Stewie2K  \\
+28/01/2018 & FaZe     & overpass    & W & RUSH      & Stewie2K  & Skadoodle & tarik     & autimatic \\
+28/01/2018 & FaZe     & mirage      & L & Skadoodle & RUSH      & autimatic & Stewie2K  & tarik     \\
+\addlinespace[3pt]
+28/01/2018 & SK       & inferno     & W & Stewie2K  & autimatic & tarik     & RUSH      & Skadoodle \\
+28/01/2018 & SK       & cobblestone & L & Skadoodle & Stewie2K  & autimatic & tarik     & RUSH      \\
+28/01/2018 & SK       & mirage      & W & Skadoodle & autimatic & RUSH      & tarik     & Stewie2K  \\
+\addlinespace[3pt]
+28/01/2018 & G2       & overpass    & W & RUSH      & Skadoodle & autimatic & Stewie2K  & tarik     \\
+28/01/2018 & G2       & mirage      & W & Stewie2K  & autimatic & tarik     & RUSH      & Skadoodle \\
+\addlinespace[3pt]
+28/01/2018 & Vega     & mirage      & W & tarik     & RUSH      & Stewie2K  & autimatic & Skadoodle \\
+28/01/2018 & Astralis & train       & W & Skadoodle & RUSH      & autimatic & Stewie2K  & tarik     \\
+28/01/2018 & Virtus   & mirage      & W & Skadoodle & RUSH      & tarik     & autimatic & Stewie2K  \\
+28/01/2018 & Space    & cobblestone & L & RUSH      & Skadoodle & autimatic & tarik     & Stewie2K  \\
+28/01/2018 & G2       & cache       & L & tarik     & Stewie2K  & RUSH      & autimatic & Skadoodle \\
+\bottomrule
+\end{tabular}
+\caption{Match \label{csgo_deathorder} results and player elimination
+  order (first eliminated to last surviving) across maps}
+\end{table}
+
+
+
 From the first line we see that {\em Cloud9} played {\em FaZe Clan} on
 the {\em inferno} map, won the match, and \skad\ had the least number
 of deaths, followed by \rush, then \tarik, and so on.  Consider two
@@ -1263,9 +1292,17 @@ No acknowledgements
 
 \section*{Appendix:  R commands}
 
+In this appendix I set out the R commands that produce the likelihood
+functions and support diagrams that appear in the main body.  The {\tt
+  hyper2} R package was specifically designed so that likelihood
+functions could be generated using natural idiom.
 
-Likelihood function~\ref{rangers_vs_celtic} for Rangers-Celtic matches
-(here, ignoring draws) may be implemented using the following idiom:
+\section{Rangers and Celtic}
+
+Likelihood function~\ref{rangers_celtic_draw} for Rangers-Celtic
+matches (here, ignoring draws) is obtained from the observations of
+Table~\ref{oldfirm}.  It may be implemented using the following idiom:
+
 %
 <<defineoldfirm_appendix, cache = TRUE, echo = TRUE, keep.source=TRUE>>=
 oldfirm <- function(lambda){
@@ -1285,23 +1322,10 @@ etc.) and the corresponding package commands.  We first create an
 empty {\tt hyper3} object with an appropriate names attribute.  The
 next three lines, using {\tt magrittr} assignment pipes, give the
 results for Rangers at home, and the next three lines give the result
-for Celtic at home.  It is then easy to evaluate this log-likelihood
-function for $\lambda$ corresponding to
-equation~\ref{rangers_vs_celtic}.  We may make inferences about the
-true value of $\lambda$ using profile support
-(Figure~\ref{profilesupportlambda}) from which we see strong evidence
-that $\lambda>1$, and a value for the maximum likelihood estimate for
-$\lambda$.
-
-It is then easy to evaluate this log-likelihood
-function for $\lambda$ corresponding to
-equation~\ref{rangers_vs_celtic}.  We may make inferences about the
-true value of $\lambda$ using profile support
-(Figure~\ref{profilesupportlambda}) from which we see strong evidence
-that $\lambda>1$, and a value for the maximum likelihood estimate for
-$\lambda$ of about $1.785$.
+for Celtic at home.  Profile support
+(Figure~\ref{profilesupportlambda}) and its maximization is
+straightforward:
 %
-
 <<profilelikeoldfirm_appendix, cache = TRUE, print = FALSE, echo = TRUE>>=
 f <- function(lambda){maxp(oldfirm(lambda), give = 1)$`Log-likelihood`}
 lam <- seq(from = 0.9, to = 3, len = howmany)
@@ -1312,32 +1336,29 @@ segments(x0 = 1.785, y0 = 0.1, y1 = -1, col = 'red')
 abline(h = c(0, -2), col = 'gray')
 @
 
-<<optimoldfirm_appendix, echo=TRUE, print=TRUE, cache=FALSE>>=
-lambda_max <-  optimize(f, c(1.5, 2.0), maximum = TRUE)$maximum
-print(lambda_max)
+<<optimoldfirm_appendix, echo=TRUE, print=FALSE, cache=FALSE>>=
+lambda_max <- optimize(f, c(1.5, 2.0), maximum = TRUE)$maximum
+lambda_max
 @
 %
 Then, using this value of about 1.785, we may estimate the
 Bradley-Terry strengths of Rangers and Celtic:
 %
 <<mleoldfirm_appendix, echo=TRUE, print=TRUE, cache=FALSE>>=
-print(maxp(oldfirm(lambda_max)))
+maxp(oldfirm(lambda_max))
 @
 %
-
-%
-Bespoke
-package function {\tt home\_draw\_away3()} converts data in the form of
-Table~\ref{oldfirm} to a {\tt hyper3} likelihood function following
-Table~\ref{windrawloss}; it takes numerical values for the home
-advantage $\lambda$ and proclivity to draw $D$:
+Bespoke package function {\tt home\_draw\_away3()} converts data in
+the form of Table~\ref{oldfirm} to a {\tt hyper3} likelihood function
+following Table~\ref{windrawloss}; it takes numerical values for the
+home advantage $\lambda$ and proclivity to draw $D$:
 %
 <<eg_RCLF3_lf_appendix, cache = FALSE>>=
 home_draw_away3(RCLF3_table, lambda = 1.7, D = 0.3)
 @
 %
-Above we see that brackets are represented as named vectors; example,
-$(2p_L + 1.3p_R)$ appears as {\tt
+Above we see that brackets are represented as named vectors; for
+example, $(2p_L + 1.3p_R)$ appears in a {\tt hyper3} object as {\tt
   (Livingston=2, Rangers=1.3)}, in this case raised to the power
 $-18$.  Observe that the resulting likelihood function has two
 distinct types of parameters: the plain Bradley-Terry strengths
@@ -1346,25 +1367,28 @@ parameters $\lambda,D$.  To make inferences about these parameters we
 calculate a profile likelihood function: conditional on $\lambda,D$ we
 maximize the likelihood ${\mathcal L}$ over possible values of
 $\mathbf{p}$.  We may then identify the value of $(\lambda,D)$ at
-which this is maximized.
+which this is maximized:
 %
-<<defineF_appendix, echo=FALSE>>=
+<<defineF_appendix, echo=TRUE>>=
 f <- function(v){
     H <- home_draw_away3(RCLF3_table, lambda = v[1], D = v[2])
     maxp(H, give = 1)$`Log-likelihood`
 }
 @
 %
-%
-<<showRcommandsforfindingmaxlambdaD_appendix, eval = TRUE, echo=FALSE, cache=TRUE>>=
+<<showRcommandsforfindingmaxlambdaD_appendix, eval = TRUE, echo=TRUE, cache=TRUE>>=
 maxv <- optim(par=c(2, 0.3), fn = f, control = list(fnscale = -1))$par
-max_p <- maxp(home_draw_away3(RCLF3_table, lambda = maxv[1], D = maxv[2]))
+maxp <- maxp(home_draw_away3(RCLF3_table, lambda = maxv[1], D = maxv[2]))
+@
+%
+<<show_evaluates_appendix, eval = TRUE, echo=TRUE>>=
+maxv
+maxp
 @
 
 
+
 %
-
-
 Specifically, it seems reasonable to assume that if we ask our
 respondent to rank his options, it is highly probable that he will put
 RB and BB consecutively (because they are essentially
@@ -1474,7 +1498,6 @@ f <- function(lambda){
    maxp(H, give = 1)$`Log-likelihood`
 }
 n <- howmany
-n <- 3
 s <- exp(seq(from = log(0.9), to = log(10), len = n))
 L <- sapply(s, f)
 @ 
@@ -1513,5 +1536,67 @@ $\Sexpr{round(pchisq(2*sushisupport,df=1,lower.tail=FALSE),4)}$.  We can
 therefore be reasonably sure that tuna sushi are somehow analogous to
 red and blue buses, in the sense that all three tuna items tend to
 occupy closely separated places in judges' preference ranks.
+
+
+\section{Counterstrike}
+
+%
+<<display_boston2018_dataset_appendix, echo = TRUE>>=
+a <- read.table("cloud9_boston_2018.txt", header = TRUE)[,-1]
+rownames(a) <- NULL
+<<echo = TRUE, eval = FALSE>>=
+head(cloud9_boston_2018)
+<<echo = FALSE, eval = TRUE>>=
+print(head(a,4), row.names=FALSE)
+@
+%
+From the first line we see that {\em Cloud9} played {\em FaZe Clan} on
+the {\em inferno} map, won the match, and \skad\ had the least number
+of deaths, followed by \rush, then \tarik, and so on.  Consider two
+{\em Cloud9} players: \skad\ and \stew.  These teammates, although
+comparable in skill [we fail to reject $H_0\colon p_{\mbox{\tiny\sc
+      Skadoodle}} = p_{\mbox{\tiny\sc Stewie2k}}$, Plackett-Luce,
+  $p=0.28$] have playing styles that stand in dramatic contrast.
+Commentators characterise \skad\ as emphasising reactive map control
+while \stew\ is more of a disruptive presence engaging in
+high-variance play.
+
+Given that these two players offer equally attractive and accessible
+targets to the opposing team, it is possible that some tactical
+situations might result in a systematic preference for targeting
+\skad, and some a preference for killing \stew.  If this is so, the
+deaths will be overdispersed and one would have a red bus-blue bus
+situation, but with $\lambda<1$.
+%
+<<defredbusfunc_appendix, echo = TRUE>>=
+mk <- function(lam){
+    e <- c(Skadoodle = 2, RUSH = 1, tarik = 1, autimatic = 1, Stewie2K = 2)
+    H3 <- hyper3()
+    for(i in seq_len(nrow(a))){
+        d <- strsplit(a$deathorder[i],", ")[[1]]
+        H3 <- H3 + cheering3(d, e = e, help = c(1, lam))
+    }
+    return(H3)
+}
+f <- function(l){maxp(mk(l), give=1)$`Log-likelihood`}
+@
+%
+<<csgo_findopt_appendix, cache = TRUE, echo = TRUE>>=
+csgo_optimize <- optimize(f, c(0.09, 0.14), maximum = TRUE, tol = 0.01)
+csgo_optlam   <- csgo_optimize$maximum
+csgo_support  <- csgo_optimize$objective - f(1)
+csgo_pvalue   <- pchisq(csgo_support, df = 1, lower.tail = FALSE)
+@
+%
+<<csgo_calcklikelambda_appendix, cache=TRUE, echo=TRUE>>=
+lam <- exp(seq(from = -4, to = log(1.1), len = howmany))
+L <- sapply(lam, f)
+@
+%
+<<cgso_findinterval_appendix, cache=TRUE, echo=TRUE>>=
+g <- function(l){f(l) - csgo_optimize$objective  + 2}
+csgo_lower <- uniroot(g, interval = exp(c(-4, -3)), tol = 0.01)$root
+csgo_upper <- uniroot(g, interval = exp(c(-1, -0)), tol = 0.01)$root
+@ 
 
 \end{document}
