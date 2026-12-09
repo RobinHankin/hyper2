@@ -955,13 +955,12 @@ equivalence classes of sushi---one for tuna-based sushis and one for
 everything else.  Of course, one can also imagine the opposite
 phenomenon whereby the judge decides he has had enough tuna for the
 moment and this disincentivises further tuna choices.  This mechanism
-would be modelled by having $\lambda<1$.  Implementation in
-{\tt hyper3} formalism is straightforward.  The dataset used is
-{\tt sushi\_table}, part of the {\tt hyper2} package:
+would be modelled by having $\lambda<1$.  The dataset used is given in
+table~\ref{sushi_table} ({\tt sushi\_table}, part of the {\tt hyper2}
+package).
 %
 \begin{table}[t!]
 \centering
-\label{tab:sushi_prefs_compact}
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{r@{\hspace{1.2em}}c@{$\;\succ\;$}c@{$\;\succ\;$}c@{$\;\succ\;$}c@{$\;\succ\;$}c@{$\;\succ\;$}c}
@@ -986,12 +985,12 @@ ID & \multicolumn{6}{c}{Preference Ranking (1st--3rd and 9th--10th)} \\
 \bottomrule
 \end{tabular}
 \caption{First and last six preference rankings from the sushi dataset
-  ($n = 50$ respondents,\label{sushi_table} 10 sushi types).}
+  ($n = 50$ respondents,\label{sushi_table} 10 sushi types).  Thus,
+  from the top line, we see that the first judge placed tamago first,
+  followed by anago and ika}
 \end{table}
 %
-Thus, from the top line, we see that the first judge placed tamago
-first, followed by anago and ika.  The equivalence classes are given
-by
+The equivalence classes are given by
 %
 \begin{equation}
 \left\lbrace
@@ -1446,7 +1445,7 @@ given value of $\lambda$ at the evaluate [over permissible Bradley
   Terry strengths for the options].  We can treat {\tt o} as a
 support function for $\lambda$, and then maximize it:
 %
-<<label = maxlikesim_appendix, cache = FALSE>>=
+<<label = maxlikesim_appendix, cache = TRUE>>=
 print(osup <- optimize(o, c(5, 20), maximum = TRUE))
 @ 
 %
