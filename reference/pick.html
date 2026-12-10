@@ -90,7 +90,8 @@ A consistent suite of functions that give likelihood functions for a
 <span><span class="fu">pass</span><span class="op">(</span><span class="va">losers</span>,  <span class="va">allplayers</span><span class="op">)</span></span>
 <span><span class="fu">beats</span><span class="op">(</span><span class="va">winners</span>, <span class="va">losers</span><span class="op">)</span></span>
 <span><span class="fu">loses</span><span class="op">(</span><span class="va">losers</span>, <span class="va">winners</span><span class="op">)</span></span>
-<span><span class="fu">trial</span><span class="op">(</span><span class="va">winners</span>, <span class="va">players</span>, val<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">trial</span><span class="op">(</span><span class="va">winners</span>, <span class="va">players</span>, val<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu">beats3</span><span class="op">(</span><span class="va">winners</span>, <span class="va">losers</span>, score <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">0</span><span class="op">)</span>, lambda<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -108,6 +109,10 @@ A consistent suite of functions that give likelihood functions for a
   <dt id="arg-players-val">players, val<a class="anchor" aria-label="anchor" href="#arg-players-val"></a></dt>
 <dd><p>Inputs to (soon to be deprecated) function
     <code>trial()</code></p></dd>
+
+  <dt id="arg-score-lambda">score, lambda<a class="anchor" aria-label="anchor" href="#arg-score-lambda"></a></dt>
+<dd><p>Scoreline and <code>hyper3</code> multiplicative
+    parameters respectively</p></dd>
 
 </dl></div>
     <div id="details">
@@ -127,6 +132,8 @@ A consistent suite of functions that give likelihood functions for a
 synonym for <code>pick()</code>.</p>
 <p>The <code>trial()</code> function is used in <code>inst/kka.Rmd</code> (but will
 shortly be changed).</p>
+<p>Function <code>beats3()</code> is experimental but useful for (e.g.) home
+advantage in football.</p>
     </div>
     <div id="author">
     <h2>Author</h2>
