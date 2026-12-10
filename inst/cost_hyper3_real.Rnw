@@ -1025,7 +1025,6 @@ f <- function(lambda){
    maxp(H, give = 1)$`Log-likelihood`
 }
 n <- howmany
-n <- 3
 s <- exp(seq(from = log(0.9), to = log(10), len = n))
 L <- sapply(s, f)
 @ 
@@ -1150,17 +1149,16 @@ Date & Opponent & Map & Result & \multicolumn{5}{c}{Death Order (1st to 5th)} \\
 \end{table}
 
 
-
-From the first line we see that {\em Cloud9} played {\em FaZe Clan} on
-the {\em inferno} map, won the match, and \skad\ had the least number
-of deaths, followed by \rush, then \tarik, and so on.  Consider two
-{\em Cloud9} players: \skad\ and \stew.  These teammates, although
-comparable in skill [we fail to reject $H_0\colon p_{\mbox{\tiny\sc
-      Skadoodle}} = p_{\mbox{\tiny\sc Stewie2k}}$, Plackett-Luce,
-  $p=0.28$] have playing styles that stand in dramatic contrast.
-Commentators characterise \skad\ as emphasising reactive map control
-while \stew\ is more of a disruptive presence engaging in
-high-variance play.
+From the first line of table~\ref{csgo_deathorder} we see that {\em
+  Cloud9} played {\em FaZe Clan} on the {\em inferno} map, won the
+match, and \skad\ had the least number of deaths, followed by \rush,
+then \tarik, and so on.  Consider two {\em Cloud9} players: \skad\ and
+\stew.  These teammates, although comparable in skill [we fail to
+  reject $H_0\colon p_{\mbox{\tiny\sc Skadoodle}} = p_{\mbox{\tiny\sc
+      Stewie2k}}$, Plackett-Luce, $p=0.28$] have playing styles that
+stand in dramatic contrast.  Commentators characterise \skad\ as
+emphasising reactive map control while \stew\ is more of a disruptive
+presence engaging in high-variance play.
 
 Given that these two players offer equally attractive and accessible
 targets to the opposing team, it is possible that some tactical
@@ -1463,6 +1461,8 @@ print(suppdiff <- osup$objective - o(lambda = 1))
 
 \section{Sushi}
 
+Object {\tt sushi\_table} is provided with the package:
+
 <<showsushitable_appendix>>=
 <<echo = FALSE>>=
 rownames(sushi_table) <- rep("", 50)
@@ -1492,7 +1492,12 @@ make_sushi_H <- function(lambda){
 }
 @
 %
-<<calclikesushi_appendix, echo = FALSE, cache = TRUE>>=
+(above, we note that the return value {\tt H} is the sum of successive
+log-likelihood functions of each row of the table, assumed to be
+independent).  Then, as before, we may define a profile likelihood
+function of $\lambda$ (Figure~\ref{profilesupportsushi}):
+
+<<calclikesushi_appendix, echo = TRUE, cache = TRUE>>=
 f <- function(lambda){
    H <- make_sushi_H(lambda)
    maxp(H, give = 1)$`Log-likelihood`
@@ -1504,41 +1509,30 @@ L <- sapply(s, f)
 %
 % chunk 'findstuffsushi' takes about 10-20 minutes to run
 %
-<<findstuffsushi_appendix, echo = FALSE, cache = TRUE>>=
+<<findstuffsushi_appendix, echo = TRUE, cache = TRUE>>=
 osushi <- optimize(f, c(1, 4), maximum = TRUE)
 @ 
 %
 % chunk tinysushi' takes about 5 minutes to run
 %
-<<tinysushi_appendix, echo = FALSE, cache = TRUE>>=
+<<tinysushi_appendix, echo = TRUE, cache = TRUE>>=
 sushimaxlambda <- osushi$maximum
 sushisupport <- osushi$objective - f(1)
 @
 %
 % chunk 'findotherstuffsushi' takes about 10 minutes to run
 %
-<<findothersushistuff_appendix, echo = FALSE, cache = TRUE>>=
+<<findothersushistuff_appendix, echo = TRUE, cache = TRUE>>=
 g <- function(lambda){f(lambda) - osushi$objective + 2}
 sushi_lower <- uniroot(g, interval = exp(c(0, 1)), tol = 0.01)$root
 sushi_upper <- uniroot(g, interval = exp(c(1, 2)), tol = 0.01)$root
 @ 
 %
-(above, we note that the return value {\tt H} is the sum of successive
-log-likelihood functions of each row of the table, assumed to be
-independent).  Then, as before, we may define a profile likelihood
-function of $\lambda$, Figure~\ref{profilesupportsushi}.  We
-reject~$H_0\colon\lambda=1$ in favour of
-$H_A\colon\lambda=\Sexpr{round(sushimaxlambda,2)}$ with about
-$\Sexpr{round(sushisupport,2)}$ units of support.  Alternatively, we
-may observe that this lies in the tail region of its asymptotic
-$\chi^2_1$ distribution with a $p$~value of about
-$\Sexpr{round(pchisq(2*sushisupport,df=1,lower.tail=FALSE),4)}$.  We can
-therefore be reasonably sure that tuna sushi are somehow analogous to
-red and blue buses, in the sense that all three tuna items tend to
-occupy closely separated places in judges' preference ranks.
 
 
 \section{Counterstrike}
+
+Dataset {\tt cloud9\_boston\_2018.txt}  is provided with the package:
 
 %
 <<display_boston2018_dataset_appendix, echo = TRUE>>=
@@ -1550,23 +1544,8 @@ head(cloud9_boston_2018)
 print(head(a,4), row.names=FALSE)
 @
 %
-From the first line we see that {\em Cloud9} played {\em FaZe Clan} on
-the {\em inferno} map, won the match, and \skad\ had the least number
-of deaths, followed by \rush, then \tarik, and so on.  Consider two
-{\em Cloud9} players: \skad\ and \stew.  These teammates, although
-comparable in skill [we fail to reject $H_0\colon p_{\mbox{\tiny\sc
-      Skadoodle}} = p_{\mbox{\tiny\sc Stewie2k}}$, Plackett-Luce,
-  $p=0.28$] have playing styles that stand in dramatic contrast.
-Commentators characterise \skad\ as emphasising reactive map control
-while \stew\ is more of a disruptive presence engaging in
-high-variance play.
-
-Given that these two players offer equally attractive and accessible
-targets to the opposing team, it is possible that some tactical
-situations might result in a systematic preference for targeting
-\skad, and some a preference for killing \stew.  If this is so, the
-deaths will be overdispersed and one would have a red bus-blue bus
-situation, but with $\lambda<1$.
+Bespoke package function {\tt cheering()} may be used to define a
+profile likelihood function:
 %
 <<defredbusfunc_appendix, echo = TRUE>>=
 mk <- function(lam){
@@ -1581,22 +1560,32 @@ mk <- function(lam){
 f <- function(l){maxp(mk(l), give=1)$`Log-likelihood`}
 @
 %
+And it is straightforward to find the evaluate:
+%
 <<csgo_findopt_appendix, cache = TRUE, echo = TRUE>>=
 csgo_optimize <- optimize(f, c(0.09, 0.14), maximum = TRUE, tol = 0.01)
 csgo_optlam   <- csgo_optimize$maximum
 csgo_support  <- csgo_optimize$objective - f(1)
 csgo_pvalue   <- pchisq(csgo_support, df = 1, lower.tail = FALSE)
+csgo_optimize 
+csgo_optlam  
+csgo_support 
+csgo_pvalue  
 @
+%
+The likelihood function itself needs vectorization with {\tt sapply()}:
 %
 <<csgo_calcklikelambda_appendix, cache=TRUE, echo=TRUE>>=
 lam <- exp(seq(from = -4, to = log(1.1), len = howmany))
 L <- sapply(lam, f)
 @
 %
+Determining the credible interval needs {\tt uniroot()}:
+%
 <<cgso_findinterval_appendix, cache=TRUE, echo=TRUE>>=
 g <- function(l){f(l) - csgo_optimize$objective  + 2}
 csgo_lower <- uniroot(g, interval = exp(c(-4, -3)), tol = 0.01)$root
 csgo_upper <- uniroot(g, interval = exp(c(-1, -0)), tol = 0.01)$root
 @ 
-
+(Figure~\ref{profsupcounterstrike}).
 \end{document}
