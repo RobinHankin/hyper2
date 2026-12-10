@@ -4,6 +4,7 @@
 \alias{pass}
 \alias{beats}
 \alias{loses}
+\alias{beats3}
 \title{Individual pairwise trials, teams or individuals}
 \description{
 
@@ -18,6 +19,7 @@ pass(losers,  allplayers)
 beats(winners, losers)
 loses(losers, winners)
 trial(winners, players, val=1)
+beats3(winners, losers, score = c(1,0), lambda=c(1,1))
 }
 \arguments{
   \item{winners}{Players on the winning team}
@@ -25,7 +27,10 @@ trial(winners, players, val=1)
   \item{allplayers}{All players, winning and losing}
   \item{players, val}{Inputs to (soon to be deprecated) function
     \code{trial()}}
+  \item{score, lambda}{Scoreline and \code{hyper3} multiplicative
+    parameters respectively}
 }
+
 \details{
 
 Consider a competition between two disjoint sets of players,
@@ -45,6 +50,9 @@ synonym for \code{pick()}.
 
 The \code{trial()} function is used in \code{inst/kka.Rmd} (but will
 shortly be changed).
+
+Function \code{beats3()} is experimental but useful for (e.g.) home
+advantage in football.
 
 }
 \author{Robin K. S. Hankin}

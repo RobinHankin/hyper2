@@ -918,6 +918,15 @@ rorder_single <- function(p){
     hyper2(L = list(winners, c(winners, losers)), d=c(1,-1))
 }
 
+`beats3` <- function(winners, losers, score = c(1,0), lambda=c(1,1)){
+    stopifnot(length(intersect(winners, losers)) == 0)
+    winners <- setNames(rep(lambda[1], times=length(winners)), winners)
+    losers  <- setNames(rep(lambda[2], times=length(losers )), losers )
+    both <- c(winners,losers)
+    out <- hyper3(pnames = c(winners, losers))
+    hyper3(B=list(winners, losers, both), powers = c(score[1], score[2], -sum(score)))
+}
+
 `loses` <- function(losers, winners){ beats(winners,losers) }
 
 `rhyper2` <- function(n=8, s=5,  pairs=TRUE, teams=TRUE, race=TRUE, pnames=letters){
