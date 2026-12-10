@@ -1,4 +1,5 @@
-
+% -*- mode: noweb; noweb-default-code-mode: R-mode; -*-
+% Process with ./weaver.sh cost_hyper3_real.Rnw && latexmk cost_hyper3_real.tex
 \documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author-Year Style
 
 \usepackage{graphicx}%
