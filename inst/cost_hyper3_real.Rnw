@@ -442,14 +442,20 @@ Table~\ref{oldfirm} to a {\tt hyper3} likelihood function following
 Table~\ref{windrawloss}; it takes numerical values for the home
 advantage $\lambda$ and proclivity to draw $D$:
 
-\begin{equation}\label{rangers_celtic_draw}
-  \left(\frac{\lambda p_R}{\lambda p_R + D(p_R+ p_C) + p_C}\right)^{81}\cdot
-  \left(\frac{D(p_R+p_C) }{\lambda p_R + D(p_R+ p_C) + p_C}\right)^{41}\cdot
-  \left(\frac{        p_C}{\lambda p_R + D(p_R+ p_C) + p_C}\right)^{42}
-  \cdots
-  \left(\frac{\lambda p_R}{\lambda p_R + D(p_R+ p_F) + p_F}\right)^{69}
-  \cdots
-  \left(\frac{p_F}{\lambda p_F + D(p_F+ p_L) + p_L}\right)^{9}
+\begin{equation}
+\begin{alignedat}[b]{3}
+  \label{rangers_celtic_draw}
+  &\left(\frac{\lambda p_R}{\lambda p_R + D(p_R+ p_C) + p_C}\right)^{81} &&\cdot
+   \left(\frac{D(p_R+p_C) }{\lambda p_R + D(p_R+ p_C) + p_C}\right)^{44} &&\cdot
+   \left(\frac{        p_C}{\lambda p_R + D(p_R+ p_C) + p_C}\right)^{42} \cdot\\
+  &\left(\frac{\lambda p_R}{\lambda p_R + D(p_R+ p_F) + p_F}\right)^{69} &&\cdot
+   \left(\frac{D(p_R+p_F) }{\lambda p_R + D(p_R+ p_F) + p_F}\right)^{14} &&\cdot
+   \left(\frac{        p_F}{\lambda p_R + D(p_R+ p_F) + p_F}\right)^{2}  \cdot\\
+  &\multispan{5}\hfil$\cdots$\hfil\\
+  &\left(\frac{\lambda p_L}{\lambda p_L + D(p_L+ p_F) + p_F}\right)^{3}  &&\cdot
+   \left(\frac{D(p_L+p_F) }{\lambda p_L + D(p_L+ p_F) + p_F}\right)^{4}  &&\cdot
+   \left(\frac{        p_F}{\lambda p_L + D(p_L+ p_F) + p_F}\right)^{9}
+\end{alignedat}
 \end{equation}
 
 Observe that the resulting likelihood function has two
